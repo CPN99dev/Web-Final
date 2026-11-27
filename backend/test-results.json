@@ -1,0 +1,310 @@
+[
+  {
+    "id": "TC01",
+    "group": "Xác thực",
+    "name": "Đăng ký tài khoản hợp lệ",
+    "ok": true,
+    "detail": "201 Đăng ký thành công! Vui lòng đăng nhập."
+  },
+  {
+    "id": "TC02",
+    "group": "Xác thực",
+    "name": "Đăng ký trùng tên đăng nhập bị từ chối",
+    "ok": true,
+    "detail": "409 Tên đăng nhập đã được sử dụng"
+  },
+  {
+    "id": "TC03",
+    "group": "Xác thực",
+    "name": "Đăng ký mật khẩu yếu / SĐT sai bị từ chối kèm lý do",
+    "ok": true,
+    "detail": "400 {\"phone\":\"Số điện thoại không hợp lệ (VD: 0912345678)\",\"password\":\"Mật khẩu tối thiểu 8 ký tự\"}"
+  },
+  {
+    "id": "TC04",
+    "group": "Xác thực",
+    "name": "Đăng nhập sai mật khẩu",
+    "ok": true,
+    "detail": "401 Tên đăng nhập hoặc mật khẩu không chính xác"
+  },
+  {
+    "id": "TC05",
+    "group": "Xác thực",
+    "name": "Đăng nhập đúng nhận token, vai trò mặc định là khách hàng",
+    "ok": true,
+    "detail": "200 role=customer"
+  },
+  {
+    "id": "TC06",
+    "group": "Phân quyền",
+    "name": "Gọi API cần đăng nhập khi chưa có token",
+    "ok": true,
+    "detail": "401 Bạn cần đăng nhập để thực hiện chức năng này"
+  },
+  {
+    "id": "TC07",
+    "group": "Phân quyền",
+    "name": "Khách gọi API của nhân viên (danh sách bàn)",
+    "ok": true,
+    "detail": "403 Bạn không có quyền thực hiện thao tác này"
+  },
+  {
+    "id": "TC08",
+    "group": "Phân quyền",
+    "name": "Nhân viên gọi API quản trị tài khoản",
+    "ok": true,
+    "detail": "403 Bạn không có quyền thực hiện thao tác này"
+  },
+  {
+    "id": "TC09",
+    "group": "Thực đơn",
+    "name": "Tra cứu theo khoảng giá 100.000–200.000",
+    "ok": true,
+    "detail": "4 món"
+  },
+  {
+    "id": "TC10",
+    "group": "Thực đơn",
+    "name": "Tra cứu theo tên món + danh mục",
+    "ok": true,
+    "detail": "3 món"
+  },
+  {
+    "id": "TC11",
+    "group": "Thực đơn",
+    "name": "Khoảng giá không hợp lệ (min > max)",
+    "ok": true,
+    "detail": "400 Giá tối thiểu không được lớn hơn giá tối đa"
+  },
+  {
+    "id": "TC12",
+    "group": "Thực đơn",
+    "name": "Thêm món thiếu tên, giá âm bị từ chối",
+    "ok": true,
+    "detail": "400 {\"name\":\"Vui lòng nhập tên món\",\"price\":\"Giá phải là số không âm\"}"
+  },
+  {
+    "id": "TC13",
+    "group": "Thực đơn",
+    "name": "Nhân viên thêm món mới",
+    "ok": true,
+    "detail": "201 id=23"
+  },
+  {
+    "id": "TC14",
+    "group": "Tìm bàn",
+    "name": "Tìm bàn 5 người: chỉ trả bàn đủ sức chứa, đang hoạt động",
+    "ok": true,
+    "detail": "4 bàn: A05(6), B03(8), V01(10), V02(12)"
+  },
+  {
+    "id": "TC15",
+    "group": "Tìm bàn",
+    "name": "Lọc theo khu vực \"Tầng 2\", không có bàn T04 đang tạm ngừng",
+    "ok": true,
+    "detail": "T01, T02"
+  },
+  {
+    "id": "TC16",
+    "group": "Tìm bàn",
+    "name": "Số người không hợp lệ (0)",
+    "ok": true,
+    "detail": "400 Số người phải là số nguyên dương"
+  },
+  {
+    "id": "TC17",
+    "group": "Đặt bàn",
+    "name": "Đặt bàn kèm 2 món đặt trước, tính đúng tổng tiền",
+    "ok": true,
+    "detail": "201 mã=DB26112695D7 tổng=235000 (kỳ vọng 235000)"
+  },
+  {
+    "id": "TC18",
+    "group": "Đặt bàn",
+    "name": "Khách khác đặt trùng bàn cùng khung giờ bị từ chối",
+    "ok": true,
+    "detail": "409 Bàn A01 vừa được người khác đặt trong khung giờ này, vui lòng chọn bàn khác"
+  },
+  {
+    "id": "TC19",
+    "group": "Đặt bàn",
+    "name": "Bàn vừa đặt không còn trong danh sách bàn trống",
+    "ok": true,
+    "detail": "A01 đã ẩn"
+  },
+  {
+    "id": "TC20",
+    "group": "Đặt bàn",
+    "name": "Số người vượt sức chứa của bàn",
+    "ok": true,
+    "detail": "409 Bàn T01 chỉ chứa tối đa 2 người"
+  },
+  {
+    "id": "TC21",
+    "group": "Đặt bàn",
+    "name": "Đặt trước món đang tạm ngừng phục vụ",
+    "ok": true,
+    "detail": "409 Món \"Lẩu gà lá é\" đang tạm ngừng phục vụ"
+  },
+  {
+    "id": "TC22",
+    "group": "Đặt bàn",
+    "name": "Thông tin liên hệ sai định dạng",
+    "ok": true,
+    "detail": "400 Số điện thoại không hợp lệ"
+  },
+  {
+    "id": "TC23",
+    "group": "Đặt bàn",
+    "name": "Nhân viên không dùng chức năng đặt bàn của khách",
+    "ok": true,
+    "detail": "403"
+  },
+  {
+    "id": "TC24",
+    "group": "Đặt bàn",
+    "name": "Đổi giá món sau khi đặt không làm đổi tiền phiếu cũ",
+    "ok": true,
+    "detail": "đơn giá phiếu=85000, giá mới=95000"
+  },
+  {
+    "id": "TC25",
+    "group": "Lượt phục vụ",
+    "name": "Khách xem phiếu của người khác",
+    "ok": true,
+    "detail": "403 Bạn không có quyền xem phiếu đặt này"
+  },
+  {
+    "id": "TC26",
+    "group": "Lượt phục vụ",
+    "name": "Ghi nhận \"Đã đến\" cho phiếu chưa tới ngày",
+    "ok": true,
+    "detail": "409 Chưa đến ngày phục vụ của phiếu này"
+  },
+  {
+    "id": "TC27",
+    "group": "Lượt phục vụ",
+    "name": "Khách huỷ phiếu trước giờ hẹn",
+    "ok": true,
+    "detail": "200 Đã huỷ phiếu DB26112695D7. Bàn A01 được mở lại cho khung giờ này."
+  },
+  {
+    "id": "TC28",
+    "group": "Lượt phục vụ",
+    "name": "Sau khi huỷ, bàn được mở lại đúng ngày và khung giờ",
+    "ok": true,
+    "detail": "A01 xuất hiện lại"
+  },
+  {
+    "id": "TC29",
+    "group": "Lượt phục vụ",
+    "name": "Khách khác đặt lại được bàn vừa huỷ",
+    "ok": true,
+    "detail": "201 Đặt bàn thành công! Mã phiếu: DB2611267C1E"
+  },
+  {
+    "id": "TC30",
+    "group": "Lượt phục vụ",
+    "name": "Huỷ lại phiếu đã huỷ",
+    "ok": true,
+    "detail": "409 Chỉ huỷ được phiếu đang ở trạng thái \"Đã đặt\""
+  },
+  {
+    "id": "TC31",
+    "group": "Lượt phục vụ",
+    "name": "Chuyển thẳng \"Đã đặt\" → \"Hoàn thành\" (sai quy trình)",
+    "ok": true,
+    "detail": "409 Không thể chuyển phiếu từ \"Đã đặt\" sang \"Hoàn thành\""
+  },
+  {
+    "id": "TC32",
+    "group": "Lượt phục vụ",
+    "name": "Ghi nhận \"Đã đến\" rồi \"Hoàn thành\" cho phiếu hôm nay",
+    "ok": true,
+    "detail": "Phiếu DB2611260098: Đã đến / Phiếu DB2611260098: Hoàn thành"
+  },
+  {
+    "id": "TC33",
+    "group": "Lượt phục vụ",
+    "name": "Nhân viên tra cứu phiếu theo mã",
+    "ok": true,
+    "detail": "DB2611260098 → completed"
+  },
+  {
+    "id": "TC34",
+    "group": "Bàn & khung giờ",
+    "name": "Bàn tạm ngừng bị loại khỏi danh sách có thể đặt",
+    "ok": true,
+    "detail": "V02 bị ẩn"
+  },
+  {
+    "id": "TC35",
+    "group": "Bàn & khung giờ",
+    "name": "Tạo khung giờ chồng lấn khung đã có",
+    "ok": true,
+    "detail": "409 Khung giờ bị chồng lấn với khung 17:00–19:00 cùng ngày"
+  },
+  {
+    "id": "TC36",
+    "group": "Bàn & khung giờ",
+    "name": "Giờ kết thúc trước giờ bắt đầu",
+    "ok": true,
+    "detail": "400 Giờ kết thúc phải sau giờ bắt đầu"
+  },
+  {
+    "id": "TC37",
+    "group": "Bàn & khung giờ",
+    "name": "Đặt bàn vào khung giờ đã qua",
+    "ok": true,
+    "detail": "409 Khung giờ này đã bắt đầu hoặc đã qua, vui lòng chọn khung khác"
+  },
+  {
+    "id": "TC38",
+    "group": "Bàn & khung giờ",
+    "name": "Thêm bàn trùng mã",
+    "ok": true,
+    "detail": "409 Mã bàn đã tồn tại"
+  },
+  {
+    "id": "TC39",
+    "group": "Thống kê",
+    "name": "Thống kê theo ngày: tổng các dòng = tổng chung",
+    "ok": true,
+    "detail": "11 ngày, 84 lượt, 320 khách đến, 13 huỷ"
+  },
+  {
+    "id": "TC40",
+    "group": "Thống kê",
+    "name": "Thống kê theo khung giờ",
+    "ok": true,
+    "detail": "11:00–13:00:25, 17:00–19:00:31, 19:00–21:00:28"
+  },
+  {
+    "id": "TC41",
+    "group": "Thống kê",
+    "name": "Top món đặt trước (phiếu hoàn thành), sắp giảm dần",
+    "ok": true,
+    "detail": "Gỏi cuốn tôm thịt(17), Chả giò hải sản(13), Lẩu Thái hải sản(11), Tôm sú nướng muối ớt(11), Nộm ngó sen tôm thịt(11)"
+  },
+  {
+    "id": "TC42",
+    "group": "Thống kê",
+    "name": "Khoảng ngày thống kê không hợp lệ",
+    "ok": true,
+    "detail": "400 Ngày kết thúc phải sau ngày bắt đầu"
+  },
+  {
+    "id": "TC43",
+    "group": "Xác thực",
+    "name": "Sau đăng xuất, token cũ không dùng được nữa",
+    "ok": true,
+    "detail": "logout=200, gọi lại=401 Phiên đăng nhập đã kết thúc, vui lòng đăng nhập lại"
+  },
+  {
+    "id": "TC44",
+    "group": "Phân quyền",
+    "name": "Tài khoản bị khoá không đăng nhập được",
+    "ok": true,
+    "detail": "403 Tài khoản của bạn đã bị khoá, vui lòng liên hệ nhà hàng"
+  }
+]
