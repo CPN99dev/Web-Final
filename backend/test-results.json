@@ -60,14 +60,14 @@
     "group": "Thực đơn",
     "name": "Tra cứu theo khoảng giá 100.000–200.000",
     "ok": true,
-    "detail": "4 món"
+    "detail": "12 món"
   },
   {
     "id": "TC10",
     "group": "Thực đơn",
     "name": "Tra cứu theo tên món + danh mục",
     "ok": true,
-    "detail": "3 món"
+    "detail": "6 món"
   },
   {
     "id": "TC11",
@@ -88,21 +88,21 @@
     "group": "Thực đơn",
     "name": "Nhân viên thêm món mới",
     "ok": true,
-    "detail": "201 id=23"
+    "detail": "201 id=49"
   },
   {
     "id": "TC14",
     "group": "Tìm bàn",
     "name": "Tìm bàn 5 người: chỉ trả bàn đủ sức chứa, đang hoạt động",
     "ok": true,
-    "detail": "4 bàn: A05(6), B03(8), V01(10), V02(12)"
+    "detail": "12 bàn: A05(6), A06(6), B04(6), T03(6), B03(8), V03(8), T06(8), V01(10), V02(12), V04(16), P01(18), P02(24)"
   },
   {
     "id": "TC15",
     "group": "Tìm bàn",
     "name": "Lọc theo khu vực \"Tầng 2\", không có bàn T04 đang tạm ngừng",
     "ok": true,
-    "detail": "T01, T02"
+    "detail": "T01, T02, T05, T03, T06"
   },
   {
     "id": "TC16",
@@ -116,7 +116,7 @@
     "group": "Đặt bàn",
     "name": "Đặt bàn kèm 2 món đặt trước, tính đúng tổng tiền",
     "ok": true,
-    "detail": "201 mã=DB26112695D7 tổng=235000 (kỳ vọng 235000)"
+    "detail": "201 mã=DB261215BAC8 tổng=235000 (kỳ vọng 235000)"
   },
   {
     "id": "TC18",
@@ -137,7 +137,7 @@
     "group": "Đặt bàn",
     "name": "Số người vượt sức chứa của bàn",
     "ok": true,
-    "detail": "409 Bàn T01 chỉ chứa tối đa 2 người"
+    "detail": "409 Bàn B05 chỉ chứa tối đa 2 người"
   },
   {
     "id": "TC21",
@@ -186,7 +186,7 @@
     "group": "Lượt phục vụ",
     "name": "Khách huỷ phiếu trước giờ hẹn",
     "ok": true,
-    "detail": "200 Đã huỷ phiếu DB26112695D7. Bàn A01 được mở lại cho khung giờ này."
+    "detail": "200 Đã huỷ phiếu DB261215BAC8. Bàn A01 được mở lại cho khung giờ này."
   },
   {
     "id": "TC28",
@@ -200,7 +200,7 @@
     "group": "Lượt phục vụ",
     "name": "Khách khác đặt lại được bàn vừa huỷ",
     "ok": true,
-    "detail": "201 Đặt bàn thành công! Mã phiếu: DB2611267C1E"
+    "detail": "201 Đặt bàn thành công! Mã phiếu: DB2612157242"
   },
   {
     "id": "TC30",
@@ -221,21 +221,21 @@
     "group": "Lượt phục vụ",
     "name": "Ghi nhận \"Đã đến\" rồi \"Hoàn thành\" cho phiếu hôm nay",
     "ok": true,
-    "detail": "Phiếu DB2611260098: Đã đến / Phiếu DB2611260098: Hoàn thành"
+    "detail": "Phiếu DB2612150533: Đã đến / Phiếu DB2612150533: Hoàn thành"
   },
   {
     "id": "TC33",
     "group": "Lượt phục vụ",
     "name": "Nhân viên tra cứu phiếu theo mã",
     "ok": true,
-    "detail": "DB2611260098 → completed"
+    "detail": "DB2612150533 → completed"
   },
   {
     "id": "TC34",
     "group": "Bàn & khung giờ",
     "name": "Bàn tạm ngừng bị loại khỏi danh sách có thể đặt",
     "ok": true,
-    "detail": "V02 bị ẩn"
+    "detail": "P02 bị ẩn"
   },
   {
     "id": "TC35",
@@ -270,21 +270,21 @@
     "group": "Thống kê",
     "name": "Thống kê theo ngày: tổng các dòng = tổng chung",
     "ok": true,
-    "detail": "11 ngày, 84 lượt, 320 khách đến, 13 huỷ"
+    "detail": "11 ngày, 197 lượt, 779 khách đến, 22 huỷ"
   },
   {
     "id": "TC40",
     "group": "Thống kê",
     "name": "Thống kê theo khung giờ",
     "ok": true,
-    "detail": "11:00–13:00:25, 17:00–19:00:31, 19:00–21:00:28"
+    "detail": "11:00–13:00:52, 13:30–15:30:27, 17:00–19:00:66, 19:00–21:00:52"
   },
   {
     "id": "TC41",
     "group": "Thống kê",
     "name": "Top món đặt trước (phiếu hoàn thành), sắp giảm dần",
     "ok": true,
-    "detail": "Gỏi cuốn tôm thịt(17), Chả giò hải sản(13), Lẩu Thái hải sản(11), Tôm sú nướng muối ớt(11), Nộm ngó sen tôm thịt(11)"
+    "detail": "Cua biển rang me(31), Gỏi cuốn tôm thịt(31), Hàu nướng mỡ hành phô mai(30), Bò lúc lắc khoai tây(27), Chả giò hải sản(27)"
   },
   {
     "id": "TC42",
