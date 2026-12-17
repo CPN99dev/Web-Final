@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from noi_dung import CONTENT, COVER
 TEMPLATE = sys.argv[1]
-OUT = os.path.join(HERE, 'Bao_cao_De11_Quan_ly_nha_hang.docx')
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'Bao_cao_De11_Quan_ly_nha_hang.docx')
 
 doc = docx.Document(TEMPLATE)
 body = doc.element.body
@@ -94,8 +94,7 @@ TBL_PR = ('<w:tblPr {ns}><w:tblW w:w="9000" w:type="dxa"/><w:tblBorders>'
           + ''.join(f'<w:{b} w:val="single" w:sz="4" w:space="0" w:color="auto"/>' for b in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'))
           + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr>')
 
-def table(title, widths, header, rows, sz=11.5):
-    caption('bang', title)
+def table(title, widths, header, rows, sz=11.0):
     total = sum(widths)
     tw = [int(9000 * w / total) for w in widths]
     t = doc.add_table(rows=1 + len(rows), cols=len(widths))
@@ -115,17 +114,16 @@ def table(title, widths, header, rows, sz=11.5):
             shd = '<w:shd w:val="clear" w:color="auto" w:fill="D9D9D9"/>' if ri == 0 else ''
             tcPr.append(parse_xml(f'<w:tcW {nsdecls("w")} w:w="{tw[ci]}" w:type="dxa"/>'))
             if shd: tcPr.append(parse_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="D9D9D9"/>'))
-            tcPr.append(parse_xml(f'<w:tcMar {nsdecls("w")}><w:top w:w="50" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tcMar>'))
+            tcPr.append(parse_xml(f'<w:tcMar {nsdecls("w")}><w:top w:w="45" w:type="dxa"/><w:left w:w="85" w:type="dxa"/><w:bottom w:w="45" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tcMar>'))
             lines = str(val).split('\n')
             first = cell.paragraphs[0]
             for li_, line in enumerate(lines):
                 p = first if li_ == 0 else cell.add_paragraph()
                 add_runs(p, line, {'b': ri == 0, 'sz': sz})
-    # đoạn trống nhỏ sau bảng
-    sp = doc.add_paragraph()
-    sp._p.insert(0, parse_xml(f'<w:pPr {nsdecls("w")}><w:spacing w:before="0" w:after="0" w:line="120" w:lineRule="auto"/></w:pPr>'))
+    # Đặt tên bảng ở phía dưới bảng
+    caption('bang', title)
 
-def image(path, title, width_cm=15.5):
+def image(path, title, width_cm=13.5):
     p = new_par('img')
     p.add_run().add_picture(os.path.join(HERE, 'hinh', path), width=Cm(width_cm))
     caption('hinh', title)

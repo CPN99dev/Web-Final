@@ -96,10 +96,24 @@ async function main() {
     r = await call('POST', '/api/reservations', { ...body, items: [] }, staff);
     check('TC23', 'Đặt bàn', 'Nhân viên không dùng chức năng đặt bàn của khách', r.status === 403, `${r.status}`);
 
-    // Đơn giá chốt tại thời điểm đặt
+    // Đơn giá chốt tại thời điểm đặt + điều chỉnh món đặt trước
     await call('PUT', `/api/dishes/${d1.id}`, { ...d1, price: d1.price + 10000 }, staff);
     r = await call('GET', `/api/reservations/${res1.id}`, null, k1);
     check('TC24', 'Đặt bàn', 'Đổi giá món sau khi đặt không làm đổi tiền phiếu cũ', r.data.total_amount === expected && r.data.items.find((i) => i.dish_id === d1.id).unit_price === d1.price, `đơn giá phiếu=${r.data.items?.[0]?.unit_price}, giá mới=${d1.price + 10000}`);
+
+    // Điều chỉnh số lượng món (d1: 2 -> 1, d2: 1 -> 0) ngay khi giá thực đơn của d1 đã đổi
+    r = await call('PUT', `/api/reservations/${res1.id}/items`, { items: [{ dish_id: d1.id, quantity: 1 }, { dish_id: d2.id, quantity: 0 }] }, k1);
+    check('TC24a', 'Đặt bàn', 'Điều chỉnh SL = 1 và bỏ món (SL = 0), tính lại tiền theo đơn giá lúc đặt', r.status === 200 && r.data.reservation?.total_amount === d1.price && r.data.reservation?.items?.length === 1 && r.data.reservation?.items?.[0]?.quantity === 1, `tổng=${r.data.reservation?.total_amount} (kỳ vọng ${d1.price})`);
+
+    // Khách khác không được điều chỉnh món của phiếu này
+    r = await call('PUT', `/api/reservations/${res1.id}/items`, { items: [] }, k2);
+    check('TC24b', 'Đặt bàn', 'Khách khác điều chỉnh món phiếu người khác bị từ chối', r.status === 403, `${r.status} ${r.data.message}`);
+
+    // Bỏ hết món vẫn giữ nguyên bàn, ngày và khung giờ đã đặt
+    r = await call('PUT', `/api/reservations/${res1.id}/items`, { items: [{ dish_id: d1.id, quantity: 0 }] }, k1);
+    const emptied = r.data.reservation;
+    check('TC24c', 'Đặt bàn', 'Bỏ hết món: tổng tiền = 0, giữ nguyên bàn, ngày và khung giờ', r.status === 200 && emptied?.total_amount === 0 && emptied?.items?.length === 0 && emptied?.table_id === res1.table_id && emptied?.slot_id === res1.slot_id && emptied?.status === 'booked', `bàn=${emptied?.table_code}, slot=${emptied?.slot_id}, status=${emptied?.status}`);
+
     await call('PUT', `/api/dishes/${d1.id}`, { ...d1 }, staff);
 
     // ===== 5. Quản lý lượt phục vụ =====
@@ -115,6 +129,8 @@ async function main() {
     check('TC29', 'Lượt phục vụ', 'Khách khác đặt lại được bàn vừa huỷ', r.status === 201, `${r.status} ${r.data.message}`);
     r = await call('PATCH', `/api/reservations/${res1.id}/cancel`, {}, k1);
     check('TC30', 'Lượt phục vụ', 'Huỷ lại phiếu đã huỷ', r.status === 409, `${r.status} ${r.data.message}`);
+    r = await call('PUT', `/api/reservations/${res1.id}/items`, { items: [] }, k1);
+    check('TC30a', 'Lượt phục vụ', 'Điều chỉnh món trên phiếu đã huỷ bị từ chối', r.status === 409, `${r.status} ${r.data.message}`);
 
     const today = (await call('GET', `/api/reservations?date=${new Date().toLocaleDateString('sv-SE')}&status=booked`, null, staff)).data;
     const t0 = today[0];

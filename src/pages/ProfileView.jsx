@@ -53,6 +53,7 @@ export const ProfileView = () => {
     <div>
       <PageHeader title="Hồ sơ cá nhân" subtitle="Thông tin liên hệ được điền sẵn khi bạn đặt bàn" />
       <div className="grid-2 align-start">
+        {/* Nút save */}
         <form className="card" onSubmit={save} noValidate>
           <h3 className="card-title">Thông tin liên hệ</h3>
           <div className="profile-meta">
@@ -74,6 +75,7 @@ export const ProfileView = () => {
           <button className="btn btn-primary" disabled={busy}>{busy ? <Loader2 size={16} className="spin" /> : <Save size={16} />} Lưu thay đổi</button>
         </form>
 
+        {/* Change Password */}
         <form className="card" onSubmit={changePw} noValidate>
           <h3 className="card-title">Đổi mật khẩu</h3>
           <Field label="Mật khẩu hiện tại" error={pwErr.current_password} required>

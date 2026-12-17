@@ -33,12 +33,24 @@ export const MyReservationsView = () => {
     } catch (e) { toast(e.message, 'error'); } finally { setBusy(false); }
   };
 
+  const handleSaveItems = async (reservationId, items) => {
+    try {
+      const res = await api.updateReservationItems(reservationId, items);
+      toast(res.message);
+      setDetail(res.reservation);
+      setList((prev) => prev.map((item) => (item.id === reservationId ? res.reservation : item)));
+    } catch (e) {
+      toast(e.message, 'error');
+      throw e;
+    }
+  };
+
   const shown = filter === 'all' ? list : list.filter((r) => r.status === filter);
   const counts = list.reduce((m, r) => ({ ...m, [r.status]: (m[r.status] || 0) + 1 }), {});
 
   return (
     <div>
-      <PageHeader title="Lịch sử đặt bàn" subtitle="Theo dõi các phiếu đặt; có thể huỷ phiếu trước giờ hẹn ít nhất 60 phút"
+      <PageHeader title="Lịch sử đặt bàn" subtitle="Theo dõi phiếu đặt; có thể điều chỉnh món trước giờ hẹn và huỷ phiếu trước giờ hẹn ít nhất 60 phút"
         actions={<button className="btn btn-primary" onClick={() => setTab('booking')}><CalendarPlus size={16} /> Đặt bàn mới</button>} />
 
       <div className="chips">
@@ -76,7 +88,7 @@ export const MyReservationsView = () => {
         </div>
       )}
 
-      <ReservationDetailModal reservation={detail} onClose={() => setDetail(null)}
+      <ReservationDetailModal reservation={detail} onClose={() => setDetail(null)} onSaveItems={handleSaveItems}
         actions={detail?.can_cancel && <button className="btn btn-danger" onClick={() => setCancelling(detail)}>Huỷ phiếu này</button>} />
 
       <ConfirmModal open={!!cancelling} title="Huỷ phiếu đặt bàn" danger confirmText="Huỷ phiếu" busy={busy}

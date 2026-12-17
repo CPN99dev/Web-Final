@@ -111,6 +111,7 @@ export const api = {
   getMyReservations: () => request('/api/reservations/my'),
   getReservation: (id) => request(`/api/reservations/${id}`),
   searchReservations: (params) => request(`/api/reservations${qs(params)}`),
+  updateReservationItems: (id, items) => request(`/api/reservations/${id}/items`, { method: 'PUT', body: { items } }),
   cancelReservation: (id, reason) => request(`/api/reservations/${id}/cancel`, { method: 'PATCH', body: { reason } }),
   setReservationStatus: (id, status) => request(`/api/reservations/${id}/status`, { method: 'PATCH', body: { status } }),
 

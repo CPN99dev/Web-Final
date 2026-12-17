@@ -812,13 +812,19 @@ app.post('/api/reservations', auth, allow('customer'), async (req, res) => {
 app.get('/api/reservations/my', auth, allow('customer'), async (req, res) => {
     const [rows] = await db.query(`${RES_SELECT} WHERE r.customer_id = ? ORDER BY s.service_date DESC, s.start_time DESC`, [req.user.id]);
     await attachItems(rows);
-    res.json(rows.map((r) => ({ ...r, can_cancel: canCustomerCancel(r) })));
+    res.json(rows.map((r) => ({ ...r, can_cancel: canCustomerCancel(r), can_edit_items: canCustomerEditItems(r) })));
 });
 
 function canCustomerCancel(r) {
     if (r.status !== 'booked') return false;
     const start = new Date(r.starts_at.replace(' ', 'T'));
     return start.getTime() - Date.now() >= CANCEL_BEFORE_MINUTES * 60000;
+}
+
+function canCustomerEditItems(r) {
+    if (r.status !== 'booked') return false;
+    const start = new Date(r.starts_at.replace(' ', 'T'));
+    return start.getTime() > Date.now();
 }
 
 // Nhân viên tra cứu phiếu: theo mã, ngày, khung giờ, trạng thái, tên/SĐT
@@ -847,7 +853,82 @@ app.get('/api/reservations/:id', auth, async (req, res) => {
     // Khách chỉ được xem phiếu của chính mình
     if (!isStaff(req.user) && r.customer_id !== req.user.id) throw new HttpError(403, 'Bạn không có quyền xem phiếu đặt này');
     await attachItems([r]);
-    res.json({ ...r, can_cancel: canCustomerCancel(r) });
+    res.json({ ...r, can_cancel: canCustomerCancel(r), can_edit_items: canCustomerEditItems(r) });
+});
+
+// Khách điều chỉnh số lượng hoặc bỏ từng món đã đặt trước (chỉ trước giờ hẹn và phiếu còn hiệu lực)
+app.put('/api/reservations/:id/items', auth, allow('customer'), async (req, res) => {
+    const id = toId(req.params.id);
+    const items = req.body.items;
+
+    validate({
+        items: () => {
+            if (!Array.isArray(items)) return 'Danh sách món điều chỉnh không hợp lệ';
+            if (items.length > 50) return 'Quá nhiều món';
+            for (const it of items) {
+                if (!it || !isPosInt(it.dish_id)) return 'Món ăn không hợp lệ';
+                const qty = Number(it.quantity);
+                if (!Number.isInteger(qty) || qty < 0 || qty > 99) return 'Số lượng mỗi món phải là số nguyên từ 0 đến 99';
+            }
+            if (new Set(items.map((i) => Number(i.dish_id))).size !== items.length) return 'Mỗi món chỉ được xuất hiện một lần';
+            return null;
+        }
+    });
+
+    const conn = await db.getConnection();
+    try {
+        await conn.beginTransaction();
+        const [[r]] = await conn.query(
+            `SELECT r.*, TIMESTAMP(s.service_date, s.start_time) AS starts_at
+             FROM reservations r
+             JOIN service_slots s ON s.id = r.slot_id
+             WHERE r.id = ? FOR UPDATE`, [id]);
+        if (!r) throw new HttpError(404, 'Không tìm thấy phiếu đặt');
+        if (r.customer_id !== req.user.id) throw new HttpError(403, 'Bạn không có quyền điều chỉnh phiếu đặt này');
+        if (r.status !== 'booked') throw new HttpError(409, 'Chỉ điều chỉnh món được với phiếu đang có hiệu lực');
+        if (!canCustomerEditItems(r)) throw new HttpError(409, 'Đã đến hoặc qua giờ hẹn, không thể điều chỉnh món đặt trước');
+
+        const [existing] = await conn.query('SELECT * FROM reservation_items WHERE reservation_id = ? FOR UPDATE', [id]);
+        const existingMap = new Map(existing.map((row) => [row.dish_id, row]));
+        for (const it of items) {
+            if (!existingMap.has(Number(it.dish_id))) {
+                throw new HttpError(400, 'Chỉ được điều chỉnh hoặc bỏ các món đã đặt trước trên phiếu');
+            }
+        }
+
+        const nextQtyMap = new Map(items.map((it) => [Number(it.dish_id), Number(it.quantity)]));
+        let total = 0;
+
+        for (const row of existing) {
+            const nextQty = nextQtyMap.has(row.dish_id) ? nextQtyMap.get(row.dish_id) : 0;
+            if (nextQty === 0) {
+                await conn.query('DELETE FROM reservation_items WHERE id = ?', [row.id]);
+            } else {
+                // Tính lại thành tiền theo đơn giá đã ghi trên phiếu lúc đặt (unit_price)
+                const subtotal = Number(row.unit_price) * nextQty;
+                total += subtotal;
+                await conn.query('UPDATE reservation_items SET quantity = ?, subtotal = ? WHERE id = ?', [nextQty, subtotal, row.id]);
+            }
+        }
+
+        // Bỏ hết món vẫn giữ nguyên bàn, ngày và khung giờ đã đặt
+        await conn.query('UPDATE reservations SET total_amount = ? WHERE id = ?', [total, id]);
+        await conn.commit();
+
+        const [[updated]] = await db.query(`${RES_SELECT} WHERE r.id = ?`, [id]);
+        await attachItems([updated]);
+        res.json({
+            message: updated.items.length
+                ? 'Đã cập nhật món đặt trước và tính lại tổng tiền.'
+                : 'Đã bỏ toàn bộ món đặt trước. Bàn, ngày và khung giờ đã đặt vẫn được giữ nguyên.',
+            reservation: { ...updated, can_cancel: canCustomerCancel(updated), can_edit_items: canCustomerEditItems(updated) }
+        });
+    } catch (e) {
+        await conn.rollback();
+        throw e;
+    } finally {
+        conn.release();
+    }
 });
 
 // Huỷ phiếu: khách huỷ phiếu của mình trước giờ hẹn; nhân viên huỷ phiếu đang chờ
